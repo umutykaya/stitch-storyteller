@@ -1,0 +1,4 @@
+project_id = "zmfgtaoiymefqnoxvieo"
+
+[functions.embroidery-chat]
+verify_jwt = false

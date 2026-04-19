@@ -13,15 +13,33 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        display: ["Fraunces", "Georgia", "serif"],
+        sans: ["Inter", "ui-sans-serif", "system-ui"],
+      },
+      backgroundImage: {
+        "gradient-canvas": "var(--gradient-canvas)",
+        "gradient-copper": "var(--gradient-copper)",
+        "gradient-ink": "var(--gradient-ink)",
+      },
+      boxShadow: {
+        soft: "var(--shadow-soft)",
+        elevated: "var(--shadow-elevated)",
+        thread: "var(--shadow-thread)",
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        canvas: "hsl(var(--canvas))",
+        "thread-gold": "hsl(var(--thread-gold))",
+        "thread-ink": "hsl(var(--thread-ink))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          glow: "hsl(var(--primary-glow))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
