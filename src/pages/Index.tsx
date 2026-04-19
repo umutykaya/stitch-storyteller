@@ -1,16 +1,55 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useEffect, useState } from "react";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { useSEO } from "@/hooks/useSEO";
+import { ConversationSidebar } from "@/components/chat/ConversationSidebar";
+import { ChatPanel } from "@/components/chat/ChatPanel";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const Index = () => {
+  useSEO({
+    title: "EmbroideryAI — Wearable Art Design Atelier",
+    description:
+      "Design custom embroidery patterns for your garments with an AI creative director. Stitch-ready briefs, placement, thread codes, and visual previews.",
+    canonical: window.location.origin + "/",
+  });
+
+  const { user, loading } = useAuth();
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  useEffect(() => {
+    setActiveId(null);
+  }, [user?.id]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-canvas">
+        <div className="text-muted-foreground">Loading…</div>
+      </div>
+    );
+  }
+
+  if (!user) return <Navigate to="/auth" replace />;
+
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
-    </div>
+    <main className="h-screen flex bg-canvas">
+      <ConversationSidebar
+        activeId={activeId}
+        onSelect={setActiveId}
+        onNew={async () => setActiveId(null)}
+        refreshKey={refreshKey}
+        email={user.email ?? undefined}
+      />
+      <ChatPanel
+        conversationId={activeId}
+        userId={user.id}
+        onConversationUpdated={() => {
+          setRefreshKey((k) => k + 1);
+          // If a brand-new conversation was just created, refresh sidebar will surface it
+        }}
+      />
+    </main>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
