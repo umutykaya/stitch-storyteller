@@ -1,0 +1,20 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-stitchstoryteller-dev-cfbfa-authRole",
+      "UnauthRoleArn": "arn:aws:iam::585008043730:role/amplify-stitchstoryteller-dev-cfbfa-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::585008043730:role/amplify-stitchstoryteller-dev-cfbfa-authRole",
+      "Region": "eu-west-2",
+      "DeploymentBucketName": "amplify-stitchstoryteller-dev-cfbfa-deployment",
+      "UnauthRoleName": "amplify-stitchstoryteller-dev-cfbfa-unauthRole",
+      "StackName": "amplify-stitchstoryteller-dev-cfbfa",
+      "StackId": "arn:aws:cloudformation:eu-west-2:585008043730:stack/amplify-stitchstoryteller-dev-cfbfa/6aff8230-3c31-11f1-bba5-06507b446009",
+      "AmplifyAppId": "d1k0xsa5rmcbh8"
+    },
+    "categories": {
+      "hosting": {
+        "S3AndCloudFront": {}
+      }
+    }
+  }
+}
